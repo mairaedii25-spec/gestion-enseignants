@@ -1,0 +1,368 @@
+GESTION DES ENSEIGNANTS
+
+1. PRESENTATION DU PROJET
+
+Gestion des Enseignants est une application web permettant de gérer les informations des enseignants, leurs taux horaires, leurs nombres d'heures et leurs prestations.
+
+L'application est développée sous forme de SPA (Single Page Application) avec Vue.js pour le frontend, PHP pour le backend et MySQL pour la base de données.
+
+
+2. OBJECTIFS
+
+L'objectif de ce projet est de mettre en place une application permettant de :
+
+- Ajouter un enseignant
+- Afficher la liste des enseignants
+- Modifier les informations d'un enseignant
+- Supprimer un enseignant
+- Calculer automatiquement la prestation
+- Afficher un bilan des prestations
+- Afficher les prestations sous forme de graphique
+- Gérer l'authentification de l'utilisateur
+
+
+3. FONCTIONNALITES
+
+AUTHENTIFICATION
+
+L'application possède une page de connexion permettant à l'utilisateur d'accéder aux différentes fonctionnalités de gestion.
+
+
+GESTION DES ENSEIGNANTS
+
+Chaque enseignant possède les informations suivantes :
+
+- Matricule
+- Nom
+- Taux horaire
+- Nombre d'heures
+- Prestation
+
+
+CALCUL DE LA PRESTATION
+
+La prestation est calculée automatiquement avec la formule suivante :
+
+Prestation = Nombre d'heures x Taux horaire
+
+Exemple :
+
+Nombre d'heures : 20
+Taux horaire : 5 000 Ar
+
+Prestation = 20 x 5 000
+Prestation = 100 000 Ar
+
+
+AJOUT
+
+L'utilisateur peut ajouter un nouvel enseignant à partir d'un formulaire.
+
+
+LISTAGE
+
+Les enseignants enregistrés sont affichés dans un tableau contenant :
+
+- Matricule
+- Nom
+- Taux horaire
+- Nombre d'heures
+- Prestation
+- Actions
+
+
+MODIFICATION
+
+L'utilisateur peut modifier les informations d'un enseignant directement depuis la liste.
+
+
+SUPPRESSION
+
+L'utilisateur peut supprimer un enseignant depuis la liste après confirmation.
+
+
+BILAN
+
+L'application permet d'afficher :
+
+- Le nombre total d'enseignants
+- La prestation totale
+- La prestation minimale
+- La prestation maximale
+
+
+GRAPHIQUE
+
+Les prestations des enseignants sont représentées sous forme de graphique afin de faciliter leur comparaison.
+
+
+4. TECHNOLOGIES UTILISEES
+
+Frontend :
+
+- Vue.js 3
+- JavaScript
+- Vite
+- Vue Router
+- HTML5
+- CSS3
+- Chart.js
+
+Backend :
+
+- PHP
+- API HTTP
+- JSON
+- PDO
+
+Base de données :
+
+- MySQL
+- phpMyAdmin
+
+Environnement de développement :
+
+- Visual Studio Code
+- WAMP
+- Git
+- GitHub
+
+
+5. STRUCTURE DU PROJET
+
+Frontend :
+
+gestion-enseignants/
+
+src/
+ views/
+  Login.vue
+  Ajout.vue
+  Liste.vue
+  Bilan.vue
+
+ router/
+  index.js
+
+ App.vue
+ main.js
+ style.css
+
+ public/
+ package.json
+ package-lock.json
+ vite.config.js
+ index.html
+ README
+
+
+Backend :
+
+gestion-enseignants-api/
+
+ config.php
+ login.php
+ enseignants.php
+ bilan.php
+
+
+6. BASE DE DONNEES
+
+Nom de la base de données :
+
+gestion_enseignants
+
+Tables utilisées :
+
+utilisateurs
+
+Champs :
+
+- id
+- email
+- mot_de_passe
+
+
+enseignants
+
+Champs :
+
+- id
+- matricule
+- nom
+- taux_horaire
+- nombre_heures
+- created_at
+
+
+7. API
+
+Authentification :
+
+POST /gestion-enseignants-api/login.php
+
+
+Récupération des enseignants :
+
+GET /gestion-enseignants-api/enseignants.php
+
+
+Ajout d'un enseignant :
+
+POST /gestion-enseignants-api/enseignants.php
+
+
+Modification d'un enseignant :
+
+PUT /gestion-enseignants-api/enseignants.php
+
+
+Suppression d'un enseignant :
+
+DELETE /gestion-enseignants-api/enseignants.php
+
+
+Bilan :
+
+GET /gestion-enseignants-api/bilan.php
+
+
+8. INSTALLATION
+
+Prérequis :
+
+- Node.js
+- npm
+- WAMP
+- MySQL
+- phpMyAdmin
+- Visual Studio Code
+
+
+Installation du frontend :
+
+1. Ouvrir le terminal dans le dossier gestion-enseignants.
+
+2. Installer les dépendances :
+
+npm install --legacy-peer-deps
+
+3. Installer Chart.js :
+
+npm install chart.js --legacy-peer-deps
+
+
+Installation du backend :
+
+Placer le dossier gestion-enseignants-api dans :
+
+C:\wamp64\www\
+
+
+Créer ensuite la base de données gestion_enseignants dans phpMyAdmin.
+
+
+9. LANCEMENT DU PROJET
+
+Démarrer WAMP et vérifier que Apache et MySQL sont actifs.
+
+Dans le dossier du projet Vue.js, exécuter :
+
+npm run dev
+
+L'application est accessible à l'adresse :
+
+http://localhost:5173/
+
+
+10. ROUTES DE L'APPLICATION
+
+/login
+
+Page d'authentification.
+
+
+/ajout
+
+Page d'ajout d'un enseignant.
+
+
+/liste
+
+Page de consultation, modification et suppression des enseignants.
+
+
+/bilan
+
+Page de bilan et de visualisation graphique.
+
+
+11. ORGANISATION GENERALE
+
+Le frontend Vue.js communique avec le backend PHP à travers des requêtes HTTP.
+
+Vue.js
+    
+      Requêtes HTTP / JSON
+    
+    
+PHP
+    
+      PDO
+    
+    
+MySQL
+
+
+12. COMPETENCES MISES EN PRATIQUE
+
+Ce projet a permis de mettre en pratique les compétences suivantes :
+
+- Développement d'une SPA avec Vue.js
+- Utilisation de Vue Router
+- Développement frontend avec JavaScript
+- Création et gestion de formulaires
+- Création d'une API avec PHP
+- Communication entre frontend et backend
+- Manipulation des données JSON
+- Utilisation de PDO
+- Gestion d'une base de données MySQL
+- Réalisation d'un CRUD
+- Calculs dynamiques
+- Création de graphiques
+- Gestion des erreurs
+- Gestion des messages de succès et d'échec
+
+
+13. AMELIORATIONS POSSIBLES
+
+Les évolutions possibles du projet sont :
+
+- Sécurisation des mots de passe
+- Gestion des rôles et permissions
+- Recherche d'enseignants
+- Pagination
+- Tri des données
+- Export des données en PDF
+- Export des données en Excel
+- Ajout de statistiques supplémentaires
+- Amélioration de l'interface responsive
+- Déploiement de l'application en ligne
+
+
+14. AUTEUR
+
+BERA Andriadelina Edwige
+
+Étudiante en Licence 2 Informatique Générale
+
+Développeuse Web Full Stack Junior
+
+
+15. TYPE DE PROJET
+
+Projet académique réalisé dans le cadre de la formation en informatique.
+
+Technologies principales :
+
+Vue.js - PHP - MySQL - JavaScript - HTML - CSS - Chart.js
